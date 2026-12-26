@@ -1,0 +1,108 @@
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  padding: 120px 96px;
+  background-image: url("../../../assets/optimized-images/weddings/weddings-02-900.webp");
+  background-size: cover;
+  background-position: center;
+  color: var(--color-white);
+  text-align: center;
+  isolation: isolate;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ctaContent {
+  width: 100%;
+  max-width: 760px;
+}
+
+.ctaContent h2 {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ctaContent p {
+  max-width: 650px;
+  margin: 0 auto 36px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-subtext);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 32px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #cfcfcf;
+}
+
+/* Desktop */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .cta {
+    padding-inline: 64px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 810px) and (max-width: 1199px) {
+  .cta {
+    min-height: 560px;
+    padding: 100px 48px;
+  }
+
+  .ctaContent h2 {
+    font-size: 3rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 809px) {
+  .cta {
+    min-height: 520px;
+    padding: 80px 24px;
+    background-position: 60% center;
+  }
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .ctaContent h2 {
+    font-size: 2.75rem;
+    margin-bottom: 20px;
+  }
+
+  .ctaContent p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .ctaButton {
+    min-height: 46px;
+    padding-inline: 26px;
+  }
+}

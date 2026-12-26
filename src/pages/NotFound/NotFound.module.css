@@ -1,0 +1,95 @@
+.notFound {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 96px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.notFound h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(6rem, 15vw, 12rem);
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.notFound h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.notFound p {
+  max-width: 420px;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.homeLink:hover {
+  background-color: #e5e5e5;
+}
+
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .notFound {
+    padding-inline: 64px;
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1199px) {
+  .notFound {
+    padding-inline: 48px;
+  }
+
+  .notFound h1 {
+    font-size: 10rem;
+  }
+}
+
+@media (max-width: 809px) {
+  .notFound {
+    padding: 100px 24px;
+  }
+
+  .notFound h1 {
+    font-size: 7rem;
+    margin-bottom: 20px;
+  }
+
+  .notFound h2 {
+    font-size: 2.5rem;
+  }
+
+  .notFound p {
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .homeLink {
+    min-height: 46px;
+    padding-inline: 24px;
+  }
+}

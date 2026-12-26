@@ -1,0 +1,104 @@
+
+.values {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 680px;
+  padding: 240px 96px;
+  color: var(--color-white);
+  background-image: url("../../../assets/optimized-images/values/values-01-1920.webp");
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.valuesInner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.intro {
+  max-width: 800px;
+}
+
+.intro h2 {
+  max-width: 680px;
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.intro p {
+  max-width: 460px;
+  font-size: var(--text-base);
+  color: var(--color-subtext);
+  line-height: 1.5;
+}
+
+.description {
+  max-width: 520px;
+  margin-top: 120px;
+  font-size: var(--text-base);
+  color: var(--color-subtext);
+  line-height: 1.5;
+}
+
+/* Desktop */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .values {
+    padding-inline: 64px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 810px) and (max-width: 1199px) {
+  .values {
+    min-height: 620px;
+    padding: 100px 48px;
+  }
+
+  .description {
+    margin-top: 96px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 809px) {
+  .values {
+    min-height: 650px;
+    padding: 80px 24px;
+    background-position: 60% center;
+  }
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .intro h2 {
+    font-size: 2.75rem;
+  }
+
+  .intro p,
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .description {
+    margin-top: 80px;
+  }
+}

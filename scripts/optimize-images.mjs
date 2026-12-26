@@ -13,6 +13,8 @@ const imageSettings = {
   about: { widths: [480, 800, 1200], quality: 82 },
   weddings: { widths: [400, 600, 900], quality: 82 },
   portraits: { widths: [400, 600, 900], quality: 82 },
+  values: { widths: [1280, 1920], quality: 82 },
+  portfolio: { widths: [400, 800, 1200], quality: 82 },
   graduations: { widths: [400, 600, 900], quality: 82 },
   fashion: { widths: [400, 600, 900], quality: 82 },
   events: { widths: [400, 600, 900], quality: 82 },

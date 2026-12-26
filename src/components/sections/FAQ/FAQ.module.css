@@ -1,0 +1,145 @@
+.faq {
+  width: 100%;
+  padding: 120px 96px;
+  background-color: var(--color-white);
+}
+
+.faqInner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faqInner h2 {
+  margin-bottom: 56px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 5vw, 3rem);
+  color: var(--color-black);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.faqItem + .faqItem {
+  border-top: 1px solid #e5e5e5;
+}
+
+.faqQuestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faqIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 1px;
+  background-color: currentColor;
+  transition: transform 0.25s ease;
+}
+
+.faqIcon::after {
+  transform: rotate(90deg);
+}
+
+.openIcon::after {
+  transform: rotate(0deg);
+}
+
+.answerWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+}
+
+.answerInner {
+  overflow: hidden;
+}
+
+.answerInner p {
+  padding-bottom: 24px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.faqQuestion:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 4px;
+}
+
+/* Desktop */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .faq {
+    padding-inline: 64px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 810px) and (max-width: 1199px) {
+  .faq {
+    padding: 100px 48px;
+  }
+
+  .faqInner h2 {
+    margin-bottom: 48px;
+    font-size: 3rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 809px) {
+  .faq {
+    padding: 80px 24px;
+  }
+
+  .faqInner h2 {
+    margin-bottom: 36px;
+    font-size: 2.75rem;
+  }
+
+  .faqQuestion {
+    gap: 16px;
+    padding: 20px 0;
+    font-size: 14px;
+  }
+
+  .faqIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .answerInner p {
+    font-size: 0.9rem;
+  }
+}

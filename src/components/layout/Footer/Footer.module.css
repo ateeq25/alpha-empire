@@ -1,0 +1,126 @@
+.footer {
+  width: 100%;
+  padding: 80px 96px 32px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.logoColumn img {
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.footerColumn h3 {
+  margin-bottom: 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.footerColumn ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footerColumn li,
+.footerColumn a {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footerColumn a {
+  transition: color 0.2s ease;
+}
+
+.footerColumn a:hover {
+  color: var(--color-white);
+}
+
+.footerBottom {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footerBottom p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Desktop */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .footer {
+    padding-inline: 64px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 810px) and (max-width: 1199px) {
+  .footer {
+    padding: 72px 48px 28px;
+  }
+
+  .footerContent {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 48px;
+    padding-bottom: 64px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 809px) {
+  .footer {
+    padding: 64px 24px 24px;
+  }
+
+  .footerContent {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+    padding-bottom: 56px;
+  }
+
+  .logoColumn {
+    grid-column: 1 / -1;
+  }
+
+  .logoColumn img {
+    width: 160px;
+    height: auto;
+  }
+
+  .footerColumn h3 {
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+
+  .footerColumn ul {
+    gap: 12px;
+  }
+
+  .footerColumn li,
+  .footerColumn a {
+    font-size: 12px;
+  }
+
+  .footerBottom p {
+    font-size: 11px;
+  }
+}

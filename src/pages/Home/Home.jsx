@@ -2,6 +2,12 @@ import { useEffect, useState } from "react";
 import styles from "./Home.module.css";
 import Image from "../../components/ui/Image/Image";
 import Services from "../../components/sections/Services/Services";
+import Values from "../../components/sections/Values/Values";
+import MiniPortfolio from "../../components/sections/MiniPortfolio/MiniPortfolio";
+import CallToAction from "../../components/sections/CallToAction/CallToAction";
+import FAQ from "../../components/sections/FAQ/FAQ";
+import SEO from "../../components/ui/SEO/SEO";
+import BusinessSchema from "../../components/ui/SEO/BusinessSchema";
 
 const homeImageFiles = Object.entries(
   import.meta.glob("../../assets/optimized-images/home/*.webp", {
@@ -92,6 +98,9 @@ function Home() {
 
   return (
     <main className={styles.home}>
+      <SEO />
+      <BusinessSchema />
+
       {/* Hero Section */}
       <section className={styles.hero} data-page-hero>
         <div className={styles.heroBackground}>
@@ -129,7 +138,7 @@ function Home() {
       </section>
 
       {/* About Section */}
-      <section className={styles.about}>
+      {/* <section className={styles.about}>
         <div className={styles.aboutInner}>
           <div className={styles.aboutImages}>
             {aboutImages.length >= 2 && (
@@ -178,10 +187,16 @@ function Home() {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* Services Section */}
       <Services />
+
+      <Values />
+
+      <MiniPortfolio />
+
+      <CallToAction />
+      <FAQ />
     </main>
   );
 }

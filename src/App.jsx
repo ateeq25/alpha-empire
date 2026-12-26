@@ -1,18 +1,23 @@
-
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/layout/Header/Header'
-
 import Home from './pages/Home/Home'
 import Service from './pages/Service/Service'
 import Portfolio from './pages/Portfolio/Portfolio'
 import Contact from './pages/Contact/Contact'
 import NotFound from './pages/NotFound/NotFound'
+import Footer from './components/layout/Footer/Footer'
 
-function App() {
+function AppContent() {
+  const location = useLocation()
+
+  const isNotFoundPage = location.pathname !== '/' &&
+    !location.pathname.startsWith('/services/') &&
+    location.pathname !== '/portfolio' &&
+    location.pathname !== '/contact'
+
   return (
-    <BrowserRouter>
-      <Header />
+    <>
+      {!isNotFoundPage && <Header />}
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -21,6 +26,16 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+
+      {!isNotFoundPage && <Footer />}
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   )
 }

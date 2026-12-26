@@ -87,8 +87,8 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  color: var(--color-subtext);
 }
 
 /* Desktop: 1200px–1439px */
@@ -206,7 +206,7 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-subtext);
 }
 
 /* Tablet */

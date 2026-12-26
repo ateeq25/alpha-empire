@@ -1,0 +1,275 @@
+
+.home {
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* Background slideshow */
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in;
+}
+
+.activeImage {
+  opacity: 1;
+  animation: imageZoom 4s ease-out forwards;
+}
+
+@keyframes imageZoom {
+  from {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Overlay */
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+/* Hero text */
+
+.heroContent {
+  position: absolute;
+  left: 50%;
+  bottom: 15%;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 96px;
+  transform: translateX(-50%);
+}
+
+.heroContent h1 {
+  max-width: 700px;
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.heroContent p {
+  max-width: 620px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Desktop: 1200px–1439px */
+
+@media (max-width: 1439px) {
+  .heroContent {
+    padding-inline: 64px;
+  }
+  
+}
+
+/* Tablet: 810px–1199px */
+
+@media (max-width: 1199px) {
+  .heroContent {
+    padding-inline: 48px;
+  }
+
+  .heroContent h1 {
+    max-width: 700px;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+  }
+}
+
+/* Mobile: 809px and below */
+
+@media (max-width: 809px) {
+  .heroContent {
+    bottom: 12%;
+    padding-inline: 24px;
+  }
+
+  .heroContent h1 {
+    max-width: 100%;
+    margin-bottom: 18px;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .heroContent p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+
+/* About Section */
+
+.about {
+  width: 100%;
+  padding: 120px 96px;
+  background-color: #03050a;
+  color: #ffffff;
+}
+
+.aboutInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 96px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* Image Composition */
+
+
+.aboutImages {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 420px;
+}
+
+.aboutImageLarge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 75%;
+  overflow: hidden;
+}
+
+.aboutImageSmall {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 45%;
+  height: 40%;
+  border: 2px solid #ffffff;
+  overflow: hidden;
+}
+
+
+/* Text Content */
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aboutContent h2 {
+  max-width: 550px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.aboutContent p {
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tablet */
+
+@media (max-width: 1199px) {
+  .about {
+    padding: 96px 48px;
+  }
+
+  .aboutInner {
+    gap: 48px;
+  }
+
+  .aboutImages {
+    height: 460px;
+  }
+
+  .aboutImageSmall {
+    border-width: 2px;
+  }
+
+  .aboutContent {
+    gap: 20px;
+  }
+
+  .aboutContent p {
+    font-size: 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 809px) {
+  .about {
+    padding: 80px 24px;
+  }
+
+  .aboutInner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .aboutImages {
+    max-width: 480px;
+    height: 320px;
+  }
+
+  .aboutImageSmall {
+    width: 42%;
+    height: 48%;
+    border-width: 2px;
+  }
+
+  .aboutContent {
+    gap: 20px;
+  }
+
+  .aboutContent h2 {
+    font-size: clamp(2.75rem, 10vw, 3.5rem);
+  }
+
+  .aboutContent p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}

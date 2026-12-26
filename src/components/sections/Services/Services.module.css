@@ -1,0 +1,132 @@
+.services {
+  width: 100%;
+  padding: 120px 96px;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+.servicesInner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.servicesInner h2 {
+  margin-bottom: 64px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 3vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 64px;
+}
+
+.serviceItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.serviceImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.serviceImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.serviceImage:hover img {
+  transform: scale(1.04);
+}
+
+.serviceItem h3 {
+  margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #555555;
+  transition:
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+
+.serviceLink span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.serviceLink:hover {
+  color: #111111;
+  gap: 15px;
+}
+
+/* Desktop: 1200px–1439px */
+@media (max-width: 1439px) {
+  .services {
+    padding-inline: 64px;
+  }
+}
+
+/* Tablet: 810px–1199px */
+@media (max-width: 1199px) {
+  .services {
+    padding: 96px 48px;
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 56px;
+  }
+
+  .servicesInner h2 {
+    margin-bottom: 48px;
+  }
+}
+
+/* Mobile: 809px and below */
+@media (max-width: 809px) {
+  .services {
+    padding: 80px 24px;
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    row-gap: 48px;
+  }
+
+  .servicesInner h2 {
+    margin-bottom: 36px;
+    font-size: clamp(2.75rem, 10vw, 3.5rem);
+  }
+
+  .serviceImage {
+    margin-bottom: 16px;
+  }
+
+  .serviceItem h3 {
+    font-size: 28px;
+  }
+}

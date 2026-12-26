@@ -1,19 +1,20 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import Header from './components/layout/Header/Header'
-import Home from './pages/Home/Home'
-import Service from './pages/Service/Service'
-import Portfolio from './pages/Portfolio/Portfolio'
-import Contact from './pages/Contact/Contact'
-import NotFound from './pages/NotFound/NotFound'
-import Footer from './components/layout/Footer/Footer'
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Header from "./components/layout/Header/Header";
+import Home from "./pages/Home/Home";
+import Service from "./pages/Service/Service";
+import Portfolio from "./pages/Portfolio/Portfolio";
+import Contact from "./pages/Contact/Contact";
+import NotFound from "./pages/NotFound/NotFound";
+import Footer from "./components/layout/Footer/Footer";
 
 function AppContent() {
-  const location = useLocation()
+  const location = useLocation();
 
-  const isNotFoundPage = location.pathname !== '/' &&
-    !location.pathname.startsWith('/services/') &&
-    location.pathname !== '/portfolio' &&
-    location.pathname !== '/contact'
+  const isNotFoundPage =
+    location.pathname !== "/" &&
+    !location.pathname.startsWith("/services/") &&
+    location.pathname !== "/portfolio" &&
+    location.pathname !== "/contact";
 
   return (
     <>
@@ -29,15 +30,15 @@ function AppContent() {
 
       {!isNotFoundPage && <Footer />}
     </>
-  )
+  );
 }
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AppContent />
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

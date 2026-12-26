@@ -1,0 +1,30 @@
+:root {
+  /* Colours */
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-gray: #808080;
+
+  /* Typography */
+  --font-heading: "Instrument Serif", serif;
+  --font-body: "Raleway", sans-serif;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+
+  /* Layout */
+  --container-width: 1440px;
+}

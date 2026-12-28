@@ -1,6 +1,7 @@
 
 import { Link } from "react-router-dom";
 import Image from "../../ui/Image/Image";
+import Reveal from "../../ui/Reveal/Reveal";
 import styles from "./MiniPortfolio.module.css";
 
 const imageFiles = Object.entries(
@@ -55,6 +56,8 @@ const columns = [
 ];
 
 function MiniPortfolio() {
+  let imageIndex = 0;
+
   return (
     <section className={styles.portfolio}>
       <div className={styles.portfolioInner}>
@@ -64,27 +67,36 @@ function MiniPortfolio() {
               className={`${styles.column} ${styles[`column${columnIndex + 1}`]}`}
               key={column.name}
             >
-              {column.images.map((image, imageIndex) => (
-                <div className={styles.imageTile} key={imageIndex}>
-                  {image.src && (
-                    <Image
-                      src={image.src}
-                      srcSet={image.srcSet}
-                      sizes={image.sizes}
-                      alt="Selected photograph from the Alpha Empire portfolio"
-                      position="center top"
-                    />
-                  )}
-                </div>
-              ))}
+              {column.images.map((image, index) => {
+                const delay = imageIndex * 100;
+                imageIndex += 1;
+
+                return (
+                  <div className={styles.imageTile} key={index}>
+                    {image.src && (
+                      <Reveal delay={delay}>
+                        <Image
+                          src={image.src}
+                          srcSet={image.srcSet}
+                          sizes={image.sizes}
+                          alt="Selected photograph from the Alpha Empire portfolio"
+                          position="center top"
+                        />
+                      </Reveal>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>
 
         <div className={styles.portfolioCta}>
-          <Link to="/portfolio" className={styles.portfolioLink}>
-            Explore our portfolio <span aria-hidden="true">→</span>
-          </Link>
+          <Reveal>
+            <Link to="/portfolio" className={styles.portfolioLink}>
+              Explore our portfolio <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>

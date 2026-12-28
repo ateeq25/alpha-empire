@@ -1,5 +1,7 @@
+
 import { Link } from "react-router-dom";
 import Image from "../../ui/Image/Image";
+import Reveal from "../../ui/Reveal/Reveal";
 import styles from "./Services.module.css";
 
 const serviceDetails = [
@@ -55,35 +57,43 @@ function Services() {
   return (
     <section className={styles.services}>
       <div className={styles.servicesInner}>
-        <h2>Our Services</h2>
+        <Reveal>
+          <h2>Our Services</h2>
+        </Reveal>
 
         <div className={styles.servicesGrid}>
-          {services.map((service) => (
+          {services.map((service, index) => (
             <article className={styles.serviceItem} key={service.slug}>
               {service.image && (
-                <Link
-                  to={`/services/${service.slug}`}
-                  className={styles.serviceImage}
-                  aria-label={`Explore ${service.name} photography`}
-                >
-                  <Image
-                    src={service.image}
-                    srcSet={service.imageSrcSet}
-                    sizes={service.imageSizes}
-                    alt={`${service.name} photography`}
-                    position="center"
-                  />
-                </Link>
+                <Reveal delay={index * 100}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className={styles.serviceImage}
+                    aria-label={`Explore ${service.name} photography`}
+                  >
+                    <Image
+                      src={service.image}
+                      srcSet={service.imageSrcSet}
+                      sizes={service.imageSizes}
+                      alt={`${service.name} photography`}
+                      position="center"
+                    />
+                  </Link>
+                </Reveal>
               )}
 
-              <h3>{service.name}</h3>
+              <Reveal delay={index * 100 + 100}>
+                <div>
+                  <h3>{service.name}</h3>
 
-              <Link
-                to={`/services/${service.slug}`}
-                className={styles.serviceLink}
-              >
-                Explore service <span aria-hidden="true">→</span>
-              </Link>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className={styles.serviceLink}
+                  >
+                    Explore service <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </Reveal>
             </article>
           ))}
         </div>

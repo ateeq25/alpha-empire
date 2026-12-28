@@ -8,6 +8,7 @@ import CallToAction from "../../components/sections/CallToAction/CallToAction";
 import FAQ from "../../components/sections/FAQ/FAQ";
 import SEO from "../../components/ui/SEO/SEO";
 import BusinessSchema from "../../components/ui/SEO/BusinessSchema";
+import Reveal from "../../components/ui/Reveal/Reveal";
 
 const homeImageFiles = Object.entries(
   import.meta.glob("../../assets/optimized-images/home/*.webp", {
@@ -124,16 +125,20 @@ function Home() {
         <div className={styles.heroOverlay} />
 
         <div className={styles.heroContent}>
-          <h1>
-            Every photograph has a story and we make sure yours is worth
-            telling.
-          </h1>
+          <Reveal>
+            <h1>
+              Every photograph has a story and we make sure yours is worth
+              telling.
+            </h1>
+          </Reveal>
 
-          <p>
-            Years from now, you'll want to remember how it all looked, who was
-            there, and how it felt to be part of it. We create photographs that
-            bring those memories back.
-          </p>
+          <Reveal delay={150}>
+            <p>
+              Years from now, you'll want to remember how it all looked, who was
+              there, and how it felt to be part of it. We create photographs
+              that bring those memories back.
+            </p>
+          </Reveal>
         </div>
       </section>
 

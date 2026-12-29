@@ -1,0 +1,72 @@
+.process {
+  scroll-margin-top: 160px;
+}
+
+.heading {
+  margin-bottom: 48px;
+}
+
+.heading h2 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 520px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 48px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.number {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.stepContent h3 {
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.stepContent p {
+  max-width: 360px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 809px) {
+  .heading {
+    margin-bottom: 32px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .step {
+    gap: 20px;
+    padding-top: 20px;
+  }
+}

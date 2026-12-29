@@ -1,0 +1,46 @@
+.cta {
+  padding: 64px 48px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.content h2 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.content p {
+  margin-bottom: 28px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 32px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  transition: background-color 200ms ease;
+}
+
+.button:hover {
+  background-color: #333;
+}
+
+@media (max-width: 809px) {
+  .cta {
+    padding: 56px 24px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

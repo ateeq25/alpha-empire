@@ -1,0 +1,161 @@
+
+.enquiry {
+  scroll-margin-top: 160px;
+}
+
+.heading {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--color-subtext);
+}
+
+.heading h2 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 2vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 520px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 36px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field label {
+  font-size: var(--text-sm);
+  color: var(--color-black);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #cccccc;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-black);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-bottom-color: var(--color-black);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #999999;
+}
+
+.field input[readonly] {
+  color: var(--color-subtext);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formFooter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.formFooter p {
+  max-width: 420px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.submit {
+  padding: 15px 32px;
+  border: none;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  transition: background-color 200ms ease;
+}
+
+.submit:hover {
+  background: #333333;
+}
+
+.successMessage,
+.errorMessage {
+  margin-top: 20px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.successMessage {
+  color: #247a45;
+}
+
+.errorMessage {
+  color: #c0392b;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 809px) {
+  .heading {
+    margin-bottom: 32px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+
+  .fullWidth,
+  .formFooter {
+    grid-column: auto;
+  }
+
+  .formFooter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .submit {
+    width: 100%;
+  }
+}

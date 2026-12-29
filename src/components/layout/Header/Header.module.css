@@ -119,8 +119,7 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-.servicesWrapper:hover .dropdown,
-.servicesWrapper:focus-within .dropdown {
+.servicesWrapper:hover .dropdown {
   display: flex;
 }
 

@@ -1,0 +1,149 @@
+
+/* Desktop navigation */
+.navigation {
+  width: 100%;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.toggle {
+  display: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.list a {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--color-black);
+  transition: color 200ms ease;
+}
+
+.list a:hover,
+.list a.active {
+  color: var(--color-black);
+}
+
+.list a.active {
+  font-weight: 600;
+}
+
+/* Tablet and mobile FAB */
+@media (max-width: 1199px) {
+  .navigation {
+    position: static;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .toggle {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1001;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background: var(--color-black);
+    color: var(--color-white);
+
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .toggleIcon {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 200ms ease;
+    margin-top: -4px;
+  }
+
+  .toggleIcon.rotated {
+    transform: rotate(225deg);
+    margin-top: 4px;
+  }
+
+  .list {
+    display: none;
+  }
+
+  .list.open {
+    position: fixed;
+    right: 24px;
+    bottom: 84px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 210px;
+    padding: 12px;
+
+    background: var(--color-white);
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .list a {
+    display: block;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: var(--text-sm);
+    color: var(--color-black);
+  }
+
+  .list a:hover,
+  .list a.active {
+    background: #f2f2f2;
+    color: var(--color-black);
+  }
+}
+
+@media (max-width: 809px) {
+  .toggle {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 15px;
+    gap: 8px;
+    font-size: var(--text-xs);
+  }
+
+  .toggleIcon {
+    width: 7px;
+    height: 7px;
+  }
+
+  .list.open {
+    right: 16px;
+    bottom: 68px;
+    min-width: 190px;
+  }
+}

@@ -41,8 +41,8 @@ function Footer() {
           <h3>Get in touch</h3>
           <ul>
             <li>
-              <a href="mailto:alphaempire@gmail.com">
-                alphaempire@gmail.com
+              <a href="mailto:alphaempire7898@gmail.com">
+                alphaempire7898@gmail.com
               </a>
             </li>
             <li>

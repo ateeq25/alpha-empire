@@ -1,16 +1,26 @@
+
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import portfolio from "../../../../data/portfolio";
 import styles from "./PortfolioGallery.module.css";
 
 const IMAGES_PER_PAGE = 12;
 
 function PortfolioGallery() {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
 
   const galleryRef = useRef(null);
   const touchStartX = useRef(null);
+
+  const requestedCategory = searchParams.get("category");
+
+  const activeCategory = portfolio.categories.some(
+    (category) => category.id === requestedCategory,
+  )
+    ? requestedCategory
+    : "all";
 
   const filteredImages =
     activeCategory === "all"
@@ -37,8 +47,18 @@ function PortfolioGallery() {
   }
 
   function handleCategoryChange(category) {
-    setActiveCategory(category);
     setCurrentPage(1);
+    setSelectedImageIndex(null);
+
+    const updatedParams = new URLSearchParams(searchParams);
+
+    if (category === "all") {
+      updatedParams.delete("category");
+    } else {
+      updatedParams.set("category", category);
+    }
+
+    setSearchParams(updatedParams);
   }
 
   function handlePageChange(page) {
@@ -68,6 +88,12 @@ function PortfolioGallery() {
     );
   }
 
+  // Reset pagination and close lightbox when the URL category changes
+  useEffect(() => {
+    setCurrentPage(1);
+    setSelectedImageIndex(null);
+  }, [activeCategory]);
+
   // Handle keyboard navigation and prevent background scrolling
   useEffect(() => {
     if (selectedImageIndex === null) return;
@@ -87,6 +113,7 @@ function PortfolioGallery() {
     };
   }, [selectedImageIndex, filteredImages.length]);
 
+  // Handle touch swipe navigation
   function handleTouchStart(event) {
     touchStartX.current = event.touches[0].clientX;
   }
@@ -97,7 +124,6 @@ function PortfolioGallery() {
     const touchEndX = event.changedTouches[0].clientX;
     const difference = touchStartX.current - touchEndX;
 
-    // Require a minimum swipe distance of 50px
     if (Math.abs(difference) > 50) {
       if (difference > 0) {
         showNextImage();

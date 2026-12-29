@@ -6,8 +6,7 @@ import services from "../../data/services";
 import serviceSeo from "../../data/serviceSeo";
 import ServiceHero from "./components/ServiceHero/ServiceHero";
 import ServiceLayout from "./components/ServiceLayout/ServiceLayout";
-
-import ServiceGallery from "./components/ServiceGallery/ServiceGallery";
+import ServicePortfolioCTA from "./components/ServicePortfolioCTA/ServicePortfolioCTA";
 import ServicePackages from "./components/ServicePackages/ServicePackages";
 import ServiceProcess from "./components/ServiceProcess/ServiceProcess";
 import ServiceEnquiry from "./components/ServiceEnquiry/ServiceEnquiry";
@@ -36,8 +35,6 @@ function Service() {
         <ServiceHero service={service} />
 
         <ServiceLayout>
-          <ServiceGallery service={service} />
-
           <ServicePackages
             service={service}
             onSelectPackage={setSelectedPackage}
@@ -50,8 +47,10 @@ function Service() {
             selectedPackage={selectedPackage}
             onSelectPackage={setSelectedPackage}
           />
+
+          <ServicePortfolioCTA service={service} />
         </ServiceLayout>
-        
+
         <ServiceCTA />
       </main>
     </>

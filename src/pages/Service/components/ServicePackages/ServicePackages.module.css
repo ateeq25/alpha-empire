@@ -6,23 +6,16 @@
   margin-bottom: 40px;
 }
 
-.eyebrow {
-  margin-bottom: 12px;
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  color: var(--color-subtext);
-}
-
 .heading h2 {
   font-size: clamp(2rem, 2vw, 2.5rem);
   line-height: 1.1;
-  margin-bottom: -16px;
+  margin-bottom: 12px;
 }
 
 .description {
   font-size: var(--text-base);
   line-height: 1.5;
-  color: var(--color-subtext);
+  color: rgba(0, 0, 0, 0.8);
 }
 
 .grid {
@@ -61,7 +54,7 @@
   margin-top: 8px;
   font-size: var(--text-xs);
   line-height: 1.5;
-  color: var(--color-subtext);
+  color: rgba(0, 0, 0, 0.8);
 }
 
 .divider {

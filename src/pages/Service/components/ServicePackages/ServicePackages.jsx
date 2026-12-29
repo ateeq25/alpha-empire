@@ -22,7 +22,6 @@ function ServicePackages({ service, onSelectPackage }) {
     <section id="pricing-packages" className={styles.packages}>
       <Reveal>
         <div className={styles.heading}>
-          <p className={styles.eyebrow}>INVESTMENT</p>
           <h2>Pricing & packages</h2>
           <p className={styles.description}>
             Choose a package that works best for your needs.

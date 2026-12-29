@@ -1,0 +1,147 @@
+
+.contactFormSection {
+  padding: 100px 96px 120px;
+  background-color: #0b0d12;
+  color: var(--color-white);
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.intro {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.intro h2 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 2vw, 2.5rem);
+}
+
+.intro p {
+  max-width: 540px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field label {
+  font-size: var(--text-sm);
+  color: var(--color-white);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.field input {
+  min-height: 54px;
+}
+
+.field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #888888;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #a0a0a0;
+  outline-offset: 2px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: 32px;
+  padding: 18px 24px;
+  border: 1px solid var(--color-white);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.submitButton:hover {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+
+
+.statusMessage {
+  margin-top: 24px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.success {
+  color: #8fd6a5;
+}
+
+.error {
+  color: #ff8585;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 1199px) {
+  .contactFormSection {
+    padding-right: 64px;
+    padding-left: 64px;
+  }
+}
+
+@media (max-width: 809px) {
+  .contactFormSection {
+    padding: 80px 24px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
+}
